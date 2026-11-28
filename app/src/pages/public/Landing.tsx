@@ -13,7 +13,7 @@ function HeroVisual() {
       <div className="overflow-hidden rounded-[2.2rem] border-[6px] border-navy-600 bg-white shadow-2xl">
         <div className="flex h-11 items-center justify-center bg-navy"><NexFitMark light className="text-lg" /></div>
         <div className="relative">
-          <img src="/images/hero-athlete.jpg" alt="Basketball athlete" className="h-36 w-full object-cover" />
+          <img src={`${import.meta.env.BASE_URL}images/hero-athlete.jpg`} alt="Basketball athlete" className="h-36 w-full object-cover" />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/90 to-transparent px-4 pb-2 pt-8"><div className="text-sm font-bold text-white">NexFit™ Match Report</div><div className="text-[11px] text-slate-300">Sample · fictional athlete · Basketball | PG</div></div>
         </div>
         <div className="p-4">
@@ -50,7 +50,7 @@ export default function Landing() {
     <main>
       {/* Hero */}
       <section className="relative overflow-hidden bg-navy">
-        <img src="/images/ball.jpg" alt="" className="pointer-events-none absolute right-0 top-0 hidden h-44 opacity-60 md:block" style={{ maskImage: "radial-gradient(ellipse at 75% 30%, black 35%, transparent 72%)", WebkitMaskImage: "radial-gradient(ellipse at 75% 30%, black 35%, transparent 72%)" }} />
+        <img src={`${import.meta.env.BASE_URL}images/ball.jpg`} alt="" className="pointer-events-none absolute right-0 top-0 hidden h-44 opacity-60 md:block" style={{ maskImage: "radial-gradient(ellipse at 75% 30%, black 35%, transparent 72%)", WebkitMaskImage: "radial-gradient(ellipse at 75% 30%, black 35%, transparent 72%)" }} />
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-20">
           <div>
             <span className="chip bg-white/10 text-brand">Athlete-first · Independent · Private</span>
@@ -108,7 +108,7 @@ export default function Landing() {
           <p className="mt-3 text-xs text-slate-500">EXPLORE is never an automatic instruction to transfer or leave a team.</p>
           <figure className="mt-10">
             <div className="section-title text-brand-dark">The NexFit app ecosystem & player journey</div>
-            <a href="/images/nexfit-journey.jpg" target="_blank" rel="noopener" className="mt-3 block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"><img src="/images/nexfit-journey.jpg" alt="NexFit application screens: registration, assessment request, questionnaire, film submission, payment, status, report, analyst workspace and administrator dashboard" loading="lazy" className="w-full" /></a>
+            <a href={`${import.meta.env.BASE_URL}images/nexfit-journey.jpg`} target="_blank" rel="noopener" className="mt-3 block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"><img src={`${import.meta.env.BASE_URL}images/nexfit-journey.jpg`} alt="NexFit application screens: registration, assessment request, questionnaire, film submission, payment, status, report, analyst workspace and administrator dashboard" loading="lazy" className="w-full" /></a>
             <figcaption className="mt-2 text-xs text-slate-500">Create account → choose package → player profile → questionnaires → upload game film → payment → analyst evaluation → receive your NexFit report. Tap to enlarge.</figcaption>
           </figure>
         </div>

@@ -2,9 +2,9 @@
   "name": "NexStart",
   "short_name": "NexStart",
   "description": "Your Next Level Starts Here.",
-  "start_url": "/",
+  "start_url": "./", "scope": "./",
   "display": "standalone",
   "background_color": "#101E32",
   "theme_color": "#101E32",
-  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
 }

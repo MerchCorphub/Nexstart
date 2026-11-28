@@ -21,7 +21,7 @@ export function NexFitHome() {
     <div>
       <PageHeader title="NexFit" subtitle="Independent Player-Program Match Reports." action={<Link to="/app/nexfit/new" className="btn-primary"><Plus className="h-4 w-4" />New assessment</Link>} />
       <Card className="relative mb-5 overflow-hidden bg-navy p-5 text-white">
-        <img src="/images/ball.jpg" alt="" className="pointer-events-none absolute right-0 top-0 h-24 opacity-50" style={{ maskImage: "radial-gradient(ellipse at 75% 30%, black 30%, transparent 70%)", WebkitMaskImage: "radial-gradient(ellipse at 75% 30%, black 30%, transparent 70%)" }} />
+        <img src={`${import.meta.env.BASE_URL}images/ball.jpg`} alt="" className="pointer-events-none absolute right-0 top-0 h-24 opacity-50" style={{ maskImage: "radial-gradient(ellipse at 75% 30%, black 30%, transparent 70%)", WebkitMaskImage: "radial-gradient(ellipse at 75% 30%, black 30%, transparent 70%)" }} />
         <NexFitMark light className="text-2xl" /><div className="text-sm font-semibold text-slate-300">Player-Program Match Report</div>
         <div className="mt-3 text-lg font-bold text-white">Are you in the right program for your <span className="text-brand">game?</span></div>
         <p className="mt-1 text-sm text-slate-300">A qualified analyst reviews your questionnaire and full-game film, scores seven compatibility categories with evidence, and every report passes quality review before it reaches you — privately.</p>

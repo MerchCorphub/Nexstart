@@ -6,14 +6,31 @@ React + TypeScript + Tailwind + Supabase (Postgres, Auth, Storage, Row Level Sec
 
 ---
 
-## Run it now (demo mode, no backend)
+## Live site
+
+**https://merchcorphub.github.io/Nexstart/** is served by GitHub Pages from the top of this repository, and it's connected to the NexStart Supabase database.
+
+Repository layout:
+- `app/` holds the source code (React + Supabase migrations + tests).
+- The repository root holds the built website that GitHub Pages serves. Don't edit it by hand.
+
+To update the live site after changing code:
+```bash
+cd app
+npm install
+npm run publish:site   # builds and copies the site to the repo root
+cd .. && git add -A && git commit -m "Update site" && git push
+```
+
+## Run it locally
 
 ```bash
+cd app
 npm install
 npm run dev          # http://localhost:5173
 ```
 
-When no Supabase keys are set, the app runs in **demo mode**. It uses fictional data stored only in your browser, and payments are simulated. On the Log in page you can sign in with one click as any role. The password for every demo account is `demo1234`.
+When no Supabase keys are set (no `app/.env.local`), the app runs in **demo mode**. It uses fictional data stored only in your browser, and payments are simulated. On the Log in page you can sign in with one click as any role. The password for every demo account is `demo1234`.
 
 | Role | Email |
 |---|---|
@@ -31,11 +48,11 @@ When no Supabase keys are set, the app runs in **demo mode**. It uses fictional 
 ## Connect Supabase (production data)
 
 1. Create a Supabase project.
-2. Apply the migrations in order. Either use the Supabase CLI (`supabase db push`) or paste each file into the SQL editor:
-   - `supabase/migrations/20261128000001_schema.sql`: tables, relationships, indexes and the private `films` storage bucket
-   - `supabase/migrations/20261128000002_security_and_workflow.sql`: Row Level Security, the signup trigger and every workflow function
-   - `supabase/migrations/20261128000003_seed.sql`: sports, packages, the basketball questionnaire, criteria, weights, system library and feature flags
-3. Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+2. Apply the migrations in `app/supabase/migrations/` in order. Either use the Supabase CLI (`supabase db push`) or paste each file into the SQL editor:
+   - `app/supabase/migrations/20261128000001_schema.sql`: tables, relationships, indexes and the private `films` storage bucket
+   - `app/supabase/migrations/20261128000002_security_and_workflow.sql`: Row Level Security, the signup trigger and every workflow function
+   - `app/supabase/migrations/20261128000003_seed.sql`: sports, packages, the basketball questionnaire, criteria, weights, system library and feature flags
+3. For local development, copy `app/.env.example` to `app/.env.local` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
 4. Sign up in the app, then make yourself super administrator in the SQL editor:
    ```sql
    insert into public.user_roles (user_id, role)

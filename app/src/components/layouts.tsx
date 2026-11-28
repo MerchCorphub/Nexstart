@@ -211,7 +211,8 @@ export function PublicLayout() {
   const [open, setOpen] = useState(false);
   const loc = useLocation();
   useEffect(() => { setOpen(false); if (!loc.hash) window.scrollTo(0, 0); }, [loc.pathname, loc.hash]);
-  const links = [['/#how', 'How it works'], ['/#pricing', 'Pricing'], ['/#sports', 'Sports'], ['/#faq', 'FAQ'], ['/about', 'About']];
+  const B = import.meta.env.BASE_URL;
+  const links = [[`${B}#how`, 'How it works'], [`${B}#pricing`, 'Pricing'], [`${B}#sports`, 'Sports'], [`${B}#faq`, 'FAQ'], [`${B}about`, 'About']];
   return (
     <div className="min-h-screen bg-white">
       <DemoBanner />

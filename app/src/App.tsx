@@ -31,7 +31,7 @@ function FlagRoute({ flag, children, fallback }: { flag: 'nexconnect' | 'nexcare
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
         <Routes>
           <Route element={<PublicLayout />}>
             <Route index element={<Landing />} />

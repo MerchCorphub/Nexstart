@@ -317,7 +317,7 @@ export function AdminSettings() {
           <button role="switch" aria-checked={!!data[k]} aria-label={FLAG_INFO[k][0]} onClick={async () => { await act.run(() => api.setFlag(k, !data[k])); reload(); refresh(); }} className={`relative h-7 w-12 shrink-0 rounded-full transition ${data[k] ? 'bg-brand' : 'bg-slate-300'}`}><span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition ${data[k] ? 'left-6' : 'left-1'}`} /></button></div>
       ))}</Card>
       <Card className="p-5"><div className="font-semibold text-navy">Data mode</div><p className="text-sm muted">{api.mode === 'demo' ? 'Demo mode — fictional data stored in this browser. Configure VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to connect the production database.' : 'Connected to Supabase.'}</p>
-        {api.mode === 'demo' && <button className="btn-outline btn-sm mt-3" onClick={() => { if (confirm('Reset all demo data?')) { resetDemo(); location.href = '/login'; } }}>Reset demo data</button>}</Card>
+        {api.mode === 'demo' && <button className="btn-outline btn-sm mt-3" onClick={() => { if (confirm('Reset all demo data?')) { resetDemo(); location.href = `${import.meta.env.BASE_URL}login`; } }}>Reset demo data</button>}</Card>
     </div>
   );
 }

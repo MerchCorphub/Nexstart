@@ -241,7 +241,7 @@ export function PendingConsent() {
           <div className="flex items-center gap-3"><div className="rounded-xl bg-amber-100 p-2.5 text-amber-700"><Clock /></div><h1 className="text-xl font-bold">Waiting for guardian consent</h1></div>
           <p className="mt-3 text-sm text-slate-600">Hi {athlete?.first_name}. Your NexStart account will activate once a parent or guardian approves it. Until then, assessments, film uploads and profile sharing are locked.</p>
           {pending.map((c) => <div key={c.id} className="mt-4 rounded-xl bg-mist p-3 text-sm"><div className="font-semibold">{c.guardian_name}</div><div className="muted">{c.guardian_email} · requested {new Date(c.requested_at).toLocaleDateString()}</div></div>)}
-          <p className="mt-4 text-sm">Ask them to go to <strong>{location.host}/guardian/register</strong>, sign up with that email and approve your request.</p>
+          <p className="mt-4 text-sm">Ask them to go to <strong>{location.host}{import.meta.env.BASE_URL}guardian/register</strong>, sign up with that email and approve your request.</p>
           <button className="btn-outline mt-4 w-full" onClick={() => refresh()}>Check again</button>
         </Card>
         <Card className="p-6">

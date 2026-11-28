@@ -71,7 +71,7 @@ export function makeSupabaseApi(url: string, key: string): Api {
     onAuthChange(cb) { const { data } = sb.auth.onAuthStateChange(() => cb()); return () => data.subscription.unsubscribe(); },
     async registerAthlete(i) {
       const { email, password, guardian, ...m } = i;
-      const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: `${location.origin}/login`, data: {
+      const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: `${location.origin}${import.meta.env.BASE_URL}login`, data: {
         account_kind: 'athlete', full_name: `${m.first_name} ${m.last_name}`.trim(), ...m, grad_year: m.grad_year ?? '',
         guardian_name: guardian?.name ?? '', guardian_email: guardian?.email ?? '', guardian_relationship: guardian?.relationship ?? '' } } });
       if (error) throw new ApiError(clean(error.message));
@@ -79,7 +79,7 @@ export function makeSupabaseApi(url: string, key: string): Api {
       return { needsEmailConfirm: !data.session, pendingConsent: new Date(i.dob) > adultAge };
     },
     async registerGuardian(i) {
-      const { data, error } = await sb.auth.signUp({ email: i.email, password: i.password, options: { emailRedirectTo: `${location.origin}/guardian`, data: { account_kind: 'guardian', full_name: i.full_name } } });
+      const { data, error } = await sb.auth.signUp({ email: i.email, password: i.password, options: { emailRedirectTo: `${location.origin}${import.meta.env.BASE_URL}guardian`, data: { account_kind: 'guardian', full_name: i.full_name } } });
       if (error) throw new ApiError(clean(error.message));
       return { needsEmailConfirm: !data.session };
     },
