@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-feature-settings: 'cv11', 'ss01'; overflow-x: hidden; }
+  h1, h2, h3 { color: #101E32; letter-spacing: -0.01em; }
+  :focus-visible { outline: 2px solid #F49A32; outline-offset: 2px; }
+}
+@layer components {
+  .card { @apply rounded-xl bg-white border border-slate-200/70 shadow-[0_1px_2px_rgba(16,30,50,0.04)]; }
+  .input { @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-[15px] text-charcoal placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/25 outline-none transition disabled:bg-slate-50 disabled:text-slate-500; }
+  .label { @apply block text-sm font-medium text-charcoal mb-1.5; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 min-h-[44px] text-[15px] font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap; }
+  .btn-primary { @apply btn bg-brand text-white shadow-sm shadow-brand/30 hover:bg-brand-dark; }
+  .btn-navy { @apply btn bg-navy text-white hover:bg-navy-600; }
+  .btn-ghost { @apply btn bg-transparent text-charcoal hover:bg-slate-100; }
+  .btn-outline { @apply btn border border-slate-300 bg-white text-navy hover:border-navy; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+  .btn-sm { @apply min-h-[36px] px-3 text-sm rounded-lg; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .muted { @apply text-slate-500; }
+  .section-title { @apply text-xs font-semibold uppercase tracking-wider text-slate-500; }
+}
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-top { padding-top: env(safe-area-inset-top); }
+.pb-nav { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+@media (min-width: 1024px) { .pb-nav { padding-bottom: 2rem; } }
