@@ -267,7 +267,7 @@ create policy p_films_del on storage.objects for delete using (bucket_id = 'film
 
 -- Workflow functions -------------------------------------------------------
 create or replace function public.compute_nexfit_overall(p_weights jsonb, p_scores jsonb, p_min_coverage numeric, p_classes jsonb)
-returns jsonb language plpgsql immutable as $$
+returns jsonb language plpgsql immutable set search_path = public as $$
 -- Mirrors src/lib/scoring.ts. Not-assessed categories are excluded, never treated as zero.
 declare k text; w numeric; s jsonb; weighted numeric := 0; assessed numeric := 0; ov numeric; cls text;
 begin

@@ -7,7 +7,7 @@ create type public.case_status as enum (
   'draft','awaiting_payment','awaiting_information','submitted','analyst_assigned','under_review',
   'draft_report_completed','quality_review','revision_required','report_published','completed','cancelled','refunded');
 
-create or replace function public.touch_updated_at() returns trigger language plpgsql as $$
+create or replace function public.touch_updated_at() returns trigger language plpgsql set search_path = public as $$
 begin new.updated_at := now(); return new; end $$;
 
 -- Identity -----------------------------------------------------------------
@@ -454,5 +454,5 @@ create trigger t_library_u before update on public.system_library for each row e
 create trigger t_responses_u before update on public.questionnaire_responses for each row execute function public.touch_updated_at();
 
 -- Private storage for game film (time-limited signed URLs only)
-insert into storage.buckets (id, name, public, file_size_limit) values ('films', 'films', false, 5368709120)
+insert into storage.buckets (id, name, public) values ('films', 'films', false) -- upload size follows the project's storage limit
 on conflict (id) do nothing;
